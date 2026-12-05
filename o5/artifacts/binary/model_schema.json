@@ -1,0 +1,77 @@
+{
+  "features": [
+    "flow_duration",
+    "total_fwd_packets",
+    "total_bwd_packets",
+    "total_len_fwd",
+    "total_len_bwd",
+    "fwd_pkt_len_mean",
+    "fwd_pkt_len_std",
+    "bwd_pkt_len_mean",
+    "bwd_pkt_len_std",
+    "flow_bytes_per_s",
+    "flow_pkts_per_s",
+    "flow_iat_mean",
+    "flow_iat_std",
+    "flow_iat_max",
+    "flow_iat_min",
+    "fwd_iat_mean",
+    "syn_flag_count",
+    "ack_flag_count",
+    "rst_flag_count",
+    "down_up_ratio"
+  ],
+  "classes": [
+    "BENIGN",
+    "ATTACK"
+  ],
+  "parameters": {
+    "memory": null,
+    "steps": [
+      [
+        "imputer",
+        "SimpleImputer(keep_empty_features=True, strategy='median')"
+      ],
+      [
+        "variance",
+        "VarianceThreshold()"
+      ],
+      [
+        "classifier",
+        "RandomForestClassifier(max_depth=16, min_samples_leaf=2, n_estimators=250,\n                       n_jobs=4, random_state=42)"
+      ]
+    ],
+    "transform_input": null,
+    "verbose": false,
+    "imputer": "SimpleImputer(keep_empty_features=True, strategy='median')",
+    "variance": "VarianceThreshold()",
+    "classifier": "RandomForestClassifier(max_depth=16, min_samples_leaf=2, n_estimators=250,\n                       n_jobs=4, random_state=42)",
+    "imputer__add_indicator": false,
+    "imputer__copy": true,
+    "imputer__fill_value": null,
+    "imputer__keep_empty_features": true,
+    "imputer__missing_values": NaN,
+    "imputer__strategy": "median",
+    "variance__threshold": 0.0,
+    "classifier__bootstrap": true,
+    "classifier__ccp_alpha": 0.0,
+    "classifier__class_weight": null,
+    "classifier__criterion": "gini",
+    "classifier__max_depth": 16,
+    "classifier__max_features": "sqrt",
+    "classifier__max_leaf_nodes": null,
+    "classifier__max_samples": null,
+    "classifier__min_impurity_decrease": 0.0,
+    "classifier__min_samples_leaf": 2,
+    "classifier__min_samples_split": 2,
+    "classifier__min_weight_fraction_leaf": 0.0,
+    "classifier__monotonic_cst": null,
+    "classifier__n_estimators": 250,
+    "classifier__n_jobs": 4,
+    "classifier__oob_score": false,
+    "classifier__random_state": 42,
+    "classifier__verbose": 0,
+    "classifier__warm_start": false
+  },
+  "inference": "Supply a DataFrame with the listed cleaned nonnegative numeric columns; replace infinities with NaN. Pipeline contains imputation and preprocessing."
+}

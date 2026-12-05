@@ -1,0 +1,90 @@
+# Source-first public repository: only the file types below are included.
+# All datasets, captures, model binaries, archives, logs, and result files
+# are excluded by default. Keep those separately; do not delete local copies.
+*
+!*/
+!*.py
+!*.sh
+!*.html
+!*.css
+!*.js
+!*.md
+!requirements*.txt
+!pyproject.toml
+!setup.cfg
+!setup.py
+!Makefile
+!Dockerfile
+!LICENSE
+!LICENSE.*
+!NOTICE
+!*.example
+!*.java
+!.gitignore
+!.gitattributes
+!/feature_schema.json
+!/o5/artifacts/binary/model_schema.json
+!/pqc_dashboard/recordings/dos_excerpt.json
+
+# Installed packages, generated output, and local configuration
+**/.git/
+**/venv/
+**/.venv/
+**/eval-env/
+**/site-packages/
+**/node_modules/
+**/__pycache__/
+**/wheels/
+**/runs/
+/logs/
+/realtime_runs/
+/reproduction_*/
+/captures/
+/extracted_*/
+/processed_*/
+/cic_output_test/
+/insdn/
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/secret
+**/secrets/
+**/credentials*
+**/.ssh/
+**/.aws/
+**/.codex/
+**/.agents/
+**/AGENTS.md
+**/.ipynb_checkpoints/
+
+# Local editor/OS files and notebook output
+**/.idea/
+**/.vscode/
+**/.DS_Store
+**/Thumbs.db
+**/*~
+**/*.swp
+**/*.swo
+
+# Credentials that can otherwise match the allowed source/document types
+**/secrets.py
+**/credentials.py
+**/credentials.json
+**/token.json
+**/id_rsa*
+**/id_ed25519*
+**/.netrc
+**/.pypirc
+**/.npmrc
+
+# Backup copies and per-trial output (including inaccessible run folders)
+**/*_backup.py
+**/*.bak
+/sdn_lab/validation/*/
+
+# The allowlist above also excludes these artifact formats:
+# *.pcap, *.pcapng, *.csv, *.jsonl, *.log, *.pt, *.pth, *.joblib,
+# *.pkl, *.npy, *.npz, *.whl, *.jar, *.zip, *.tar.gz, *.bz2.
+# Selected JSON schemas/metadata are explicitly allowed above.
+# Before including notebooks, clear outputs and review for credentials/data.

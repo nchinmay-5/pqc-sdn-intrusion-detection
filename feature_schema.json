@@ -1,0 +1,41 @@
+{
+  "source_files": [
+    "insdn/metasploitable-2.csv",
+    "insdn/Normal_data.csv",
+    "insdn/OVS.csv"
+  ],
+  "features": {
+    "flow_duration": "Flow Duration",
+    "total_fwd_packets": "Tot Fwd Pkts",
+    "total_bwd_packets": "Tot Bwd Pkts",
+    "total_len_fwd": "TotLen Fwd Pkts",
+    "total_len_bwd": "TotLen Bwd Pkts",
+    "fwd_pkt_len_mean": "Fwd Pkt Len Mean",
+    "fwd_pkt_len_std": "Fwd Pkt Len Std",
+    "bwd_pkt_len_mean": "Bwd Pkt Len Mean",
+    "bwd_pkt_len_std": "Bwd Pkt Len Std",
+    "flow_bytes_per_s": "Flow Byts/s",
+    "flow_pkts_per_s": "Flow Pkts/s",
+    "flow_iat_mean": "Flow IAT Mean",
+    "flow_iat_std": "Flow IAT Std",
+    "flow_iat_max": "Flow IAT Max",
+    "flow_iat_min": "Flow IAT Min",
+    "fwd_iat_mean": "Fwd IAT Mean",
+    "syn_flag_count": "SYN Flag Cnt",
+    "ack_flag_count": "ACK Flag Cnt",
+    "rst_flag_count": "RST Flag Cnt",
+    "down_up_ratio": "Down/Up Ratio"
+  },
+  "missing": [],
+  "excluded": {
+    "Flow ID": "identity - encodes the exact endpoint pair",
+    "Src IP": "identity - model would learn which host, not what behaviour",
+    "Dst IP": "identity",
+    "Src Port": "identity - ephemeral, meaningless across datasets",
+    "Dst Port": "leakage - InSDN attacks cluster on specific ports",
+    "Timestamp": "leakage - InSDN labels are time-window derived",
+    "Init Fwd Win Byts": "device fingerprint - MicroPython vs Linux TCP stack",
+    "Init Bwd Win Byts": "device fingerprint"
+  },
+  "label_column": "Label"
+}

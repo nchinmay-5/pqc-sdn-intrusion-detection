@@ -1,0 +1,12 @@
+{
+  "source": "/home/vboxuser/Desktop/Quant_enc/captures/attack_dos/attack_dos_pi_002.pcap",
+  "source_sha256": "0f7cc28ae1ce7dc790d95340996d7fcbdae6bee68d64645cba97f9b5b69d9dc8",
+  "excerpt_sha256": "c98d2adb84e22acdbf12193383145bb4d8cbffa9aa58518faae347a49d76b0f2",
+  "pair": [
+    "10.159.48.209",
+    "10.159.48.253"
+  ],
+  "packets": 3200,
+  "selection": "First 3200 eligible TCP packets of dominant endpoint pair; selected without predictions",
+  "distributed_attack_verified": false
+}
